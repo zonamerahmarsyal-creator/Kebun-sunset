@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticket Category</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* POSTER */
+.poster {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+/* CARD */
+.card {
+  background: #eee;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 20px;
+}
+
+.title {
+  color: #999;
+  font-size: 18px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.card-body {
+  background: #ddd;
+  padding: 15px 20px;
+  font-size: 14px;
+}
+
+/* SOLD OUT */
+.sold-out {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: red;
+  border: 2px solid red;
+  padding: 5px 10px;
+  font-weight: bold;
+  transform: rotate(-15deg);
+}
+
+/* QTY CONTROL */
+.qty-control {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.qty-control button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: #333;
+  color: white;
+  font-size: 18px;
+  border-radius: 8px;
+}
+
+.qty {
+  margin: 0 10px;
+  font-size: 18px;
+}
+
+/* BUTTON */
+.buy-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #2ecc71;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ticket Category</h1>
+
+<!-- POSTER -->
+<img src="POSTER_KAMU.jpg" class="poster">
+
+<!-- REGULAR (SOLD OUT) -->
+<div class="card" style="position:relative;">
+  <div class="card-header">
+    <div class="title">Regular</div>
+    <div class="price">Rp185,000</div>
+    <div class="sold-out">SOLD OUT</div>
+  </div>
+  <div class="card-body">
+    Include: 1 tiket Regular Sunset di Kebun, 1 tiket masuk perorangan Kebun Raya Bali
+  </div>
+</div>
+
+<!-- VIP (AVAILABLE) -->
+<div class="card">
+  <div class="card-header">
+    <div class="title">VIP</div>
+    <div class="price">Rp400,000</div>
+
+    <div class="qty-control">
+      <button onclick="changeQty('vip', -1)">-</button>
+      <div class="qty" id="vip">0</div>
+      <button onclick="changeQty('vip', 1)">+</button>
+    </div>
+
+    <button class="buy-btn">Beli VIP</button>
+  </div>
+
+  <div class="card-body">
+    Include: 1 tiket VIP Sunset di Kebun, 1 tiket masuk perorangan Kebun Raya Bali,
+    1 Bean Bag, 1 Plant Heroes, area nonton khusus VIP
+  </div>
+</div>
+
+<!-- INTIMATE COUPLE (AVAILABLE) -->
+<div class="card">
+  <div class="card-header">
+    <div class="title">Intimate Couple</div>
+    <div class="price">Rp350,000</div>
+
+    <div class="qty-control">
+      <button onclick="changeQty('couple', -1)">-</button>
+      <div class="qty" id="couple">0</div>
+      <button onclick="changeQty('couple', 1)">+</button>
+    </div>
+
+    <button class="buy-btn">Beli Couple</button>
+  </div>
+
+  <div class="card-body">
+    Include: 2 tiket regular Sunset di Kebun, 2 tiket masuk perorangan Kebun Raya Bali
+  </div>
+</div>
+
+<script>
+function changeQty(id, change) {
+  let el = document.getElementById(id);
+  let value = parseInt(el.innerText);
+
+  value += change;
+  if (value < 0) value = 0;
+
+  el.innerText = value;
+}
+</script>
+
+</body>
+</html>
